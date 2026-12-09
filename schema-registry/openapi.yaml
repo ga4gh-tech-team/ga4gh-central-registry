@@ -14,7 +14,6 @@ paths:
       operationId: listSchemas
       summary: Return all schemas with the queried properties.
       parameters:
-        - $ref: '#/components/parameters/SchemaFilter'
         - $ref: '#/components/parameters/WorkstreamFilter'
         - $ref: '#/components/parameters/MaintainersFilter'
         - $ref: '#/components/parameters/MaturityLevelFilter'
@@ -41,7 +40,6 @@ paths:
         be filtered using query parameters matching properties of the Schema object.
       parameters:
         - $ref: '#/components/parameters/NamespacePath'
-        - $ref: '#/components/parameters/SchemaFilter'
         - $ref: '#/components/parameters/WorkstreamFilter'
         - $ref: '#/components/parameters/MaintainersFilter'
         - $ref: '#/components/parameters/MaturityLevelFilter'
@@ -108,12 +106,6 @@ components:
         The semantic version.
         The special value `latest` is equivalent to specifying the same string
         as in the target schema's `latest_version` property.
-    SchemaFilter:
-      name: schema
-      in: query
-      description: Query a specific schema by name.
-      schema:
-        type: string
     WorkstreamFilter:
       name: workstream
       in: query
