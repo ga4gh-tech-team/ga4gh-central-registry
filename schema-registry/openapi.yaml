@@ -20,7 +20,7 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/SchemasResponse'
-        '400':
+        '422':
           $ref: '#/components/responses/BadRequest'
   /namespaces:
     get:
@@ -46,7 +46,7 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/SchemasResponse'
-        '400':
+        '422':
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
@@ -75,7 +75,7 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/JSONSchemaResponse'
-        '400':
+        '422':
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
@@ -205,7 +205,7 @@ components:
           example: phenopackets
         version:
           type: string
-          pattern: '\d\.\d.\d|latest'
+          pattern: '^(\d+\.\d+\.\d+|latest)$'
           description: > 
             Immutable identifier for this schema version.
             Follows the [GA4GH GKS Maturity Model specification](https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).
@@ -256,6 +256,33 @@ components:
           description: The HTTP status code.
           example: 404
       required: [message, status_code]
+    NamespaceList:
+      type: object
+      description: A list of namespaces.
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Namespace'
+      required: [results]
+    SchemaList:
+      type: object
+      description: A list of schemas.
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SchemaRecord'
+      required: [results]
+    SchemaVersionList:
+      type: object
+      description: A list of versions of a schema.
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SchemaVersions'
+      required: [results]
 
   responses:
     NamespacesResponse:
@@ -263,13 +290,7 @@ components:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              results:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Namespace'
-            required: [results]
+            $ref: '#/components/schemas/NamespaceList'
           example:
             results:
             - name: GA4GH
@@ -283,13 +304,7 @@ components:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              results:
-                type: array
-                items:
-                  $ref: '#/components/schemas/SchemaRecord'
-            required: [results]
+            $ref: '#/components/schemas/SchemaList'
           example:
             results:
             - name: phenopackets
@@ -309,13 +324,7 @@ components:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              results:
-                type: array
-                items:
-                  $ref: '#/components/schemas/SchemaVersions'
-            required: [results]
+            $ref: '#/components/schemas/SchemaVersionList'
           example:
             results:
             - name: phenopackets

@@ -100,7 +100,7 @@ class SchemaVersions(BaseModel):
         Field(
             description='Immutable identifier for this schema version. Follows the [GA4GH GKS Maturity Model specification](https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).\n',
             examples=['2.0.0'],
-            pattern='\\d\\.\\d.\\d|latest',
+            pattern='^(\\d+\\.\\d+\\.\\d+|latest)$',
         ),
     ]
     status: Annotated[Status | None, Field(examples=['latest'])] = None
@@ -134,3 +134,24 @@ class Error(BaseModel):
     status_code: Annotated[
         int, Field(description='The HTTP status code.', examples=[404])
     ]
+
+
+class NamespaceList(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True,
+    )
+    results: list[Namespace]
+
+
+class SchemaList(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True,
+    )
+    results: list[SchemaRecord]
+
+
+class SchemaVersionList(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True,
+    )
+    results: list[SchemaVersions]
