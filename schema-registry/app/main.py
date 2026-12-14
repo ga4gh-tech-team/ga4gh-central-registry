@@ -18,6 +18,14 @@ app = FastAPI(
     title="GA4GH Schema Registry API",
     version="0.1.0",
     description="Browse and query versioned GA4GH JSON schemas.",
+    contact={
+        "name": "Javier Castillo-Arnemann",
+        "email": "javier.castillo-arnemann@ga4gh.org"
+    },
+    license_info={
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
 )
 
 NOT_FOUND = {404: {"model": Error, "description": "Not found"}}

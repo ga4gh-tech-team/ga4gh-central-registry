@@ -18,7 +18,7 @@ def _load_schema(namespace: str, schema_name: str, version: str) -> dict:
     return json.loads(path.read_text())
 
 
-# Placeholder data; replace with a real store later
+# Phenopackets is placeholder data
 NAMESPACES = [
     Namespace(
         name="GA4GH",
