@@ -315,7 +315,7 @@ components:
               maturity_level: normative
             - name: vrs
               namespace: GA4GH
-              latest_version: 2.0.0
+              latest_version: 1.2.0
               maintainers: [Jane Doe]
               workstream: Genomic Knowledge Standards
               maturity_level: normative

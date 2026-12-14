@@ -3,10 +3,10 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Path, Request
 from fastapi.responses import JSONResponse
 
+from app.data import DOCUMENTS, NAMESPACES, SCHEMAS, VERSIONS
 from app.models import (
     Error,
     MaturityLevel,
-    Namespace,
     NamespaceList,
     SchemaList,
     SchemaRecord,
@@ -20,38 +20,8 @@ app = FastAPI(
     description="Browse and query versioned GA4GH JSON schemas.",
 )
 
-# --- Placeholder data; replace with a real store later ---
-NAMESPACES = [
-    Namespace(
-        name="GA4GH",
-        server_url="https://example1.com/schemas",
-        contact_url="https://www.ga4gh.org/",
-    )
-]
-SCHEMAS = [
-    SchemaRecord(
-        name="phenopackets",
-        namespace="GA4GH",
-        latest_version="2.0.0",
-        maintainers=["Jane Doe", "John Smith"],
-        workstream="Clinical/Phenotypic Data Capture",
-        maturity_level=MaturityLevel.normative,
-    )
-]
-VERSIONS = {
-    ("GA4GH", "phenopackets"): [
-        SchemaVersions(name="phenopackets", version="2.0.0", status="latest"),
-    ]
-}
-DOCUMENTS = {
-    ("GA4GH", "phenopackets", "2.0.0"): {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "Phenopacket",
-        "type": "object",
-    }
-}
-
 NOT_FOUND = {404: {"model": Error, "description": "Not found"}}
+# Regex for schema version
 VERSION_PATTERN = SchemaVersions.model_fields["version"].metadata[0].pattern
 
 
