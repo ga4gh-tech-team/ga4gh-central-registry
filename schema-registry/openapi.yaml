@@ -148,10 +148,6 @@ components:
           description: URL to find more information about the namespace.
           example: https://www.ga4gh.org/
       required: [name, server_url]
-      example:
-        name: GA4GH
-        server_url: https://example1.com/schemas
-        contact_url: https://www.ga4gh.org/
     SchemaRecord:
       type: object
       description: List all queried schemas.
@@ -188,13 +184,6 @@ components:
             (https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).
           example: normative
       required: [name, namespace, latest_version]
-      example:
-        name: phenopackets
-        namespace: GA4GH
-        latest_version: 2.0.0
-        maintainers: [Jane Doe, John Smith]
-        workstream: Clinical/Phenotypic Data Capture
-        maturity_level: normative
     SchemaVersions:
       type: object
       description: List all versions of the queried schema.
@@ -236,13 +225,6 @@ components:
           example:
             json_schema_draft: '2020-12'
       required: [name, version]
-      example:
-        name: phenopackets
-        version: 2.0.0
-        status: latest
-        release_date: '2021-06-01'
-        contributors: [Jane Doe, John Smith]
-        release_notes: Major revision of the Phenopacket schema.
     Error:
       type: object
       description: An object that can optionally include information about the error.

@@ -23,5 +23,4 @@ input = "openapi.yaml"
 input-file-type = "openapi"
 output = "app/models.py"
 output-model-type = "pydantic_v2.BaseModel"
-# Dated presets are immutable; bump the date deliberately to adopt new defaults.
 preset = "standard-py314-20261208"
