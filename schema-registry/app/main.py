@@ -1,5 +1,7 @@
+import pathlib
 from typing import Annotated
 
+import yaml
 from fastapi import FastAPI, HTTPException, Path, Request
 from fastapi.responses import JSONResponse
 
@@ -27,7 +29,20 @@ app = FastAPI(
         "name": "Apache 2.0",
         "url": "https://www.apache.org/licenses/LICENSE-2.0"
     }
+    redoc_url=None
 )
+
+# The schema registry has a spec-first design, the YAML spec is the ground truth
+# so generate Swagger docs from openapi.yaml instead of routes + Pydantic models
+SPEC_PATH = pathlib.Path(__file__).resolve().parent.parent / "openapi.yaml"
+OPENAPI_SPEC = yaml.safe_load(SPEC_PATH.read_text())
+
+
+def openapi_from_yaml() -> dict:
+    return OPENAPI_SPEC
+
+
+app.openapi = openapi_from_yaml
 
 NOT_FOUND = {404: {"model": Error, "description": "Not found"}}
 # Regex for schema version
