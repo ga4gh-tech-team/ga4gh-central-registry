@@ -111,7 +111,7 @@ components:
       in: query
       description: Query schemas that are part of the specified workstream.
       schema:
-        type: string
+        $ref: '#/components/schemas/Workstream'
     MaintainersFilter:
       name: maintainers
       in: query
@@ -121,12 +121,32 @@ components:
     MaturityLevelFilter:
       name: maturity_level
       in: query
-      description: Query schemas with specific maturity level.
+      description: Query schemas that have at least one version with the specified maturity level.
       schema:
-        type: string
-        enum: [draft, trial_use, normative, deprecated]
+        $ref: '#/components/schemas/MaturityLevel'
 
   schemas:
+    Workstream:
+      type: string
+      description: GA4GH workstream that manages a schema.
+      enum:
+        - artificial intelligence
+        - clinical and phenotypic data capture
+        - data security
+        - data use and researcher identity
+        - discovery
+        - federated analysis
+        - genomic knowledge standards
+        - regulatory and ethics
+      example: clinical and phenotypic data capture
+    MaturityLevel:
+      type: string
+      description: >
+        The maturity level of a schema, as defined by the
+        [GA4GH GKS Maturity Model specification]
+        (https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).
+      enum: [draft, trial_use, normative, deprecated]
+      example: normative
     Namespace:
       type: object
       description: > 
@@ -172,17 +192,7 @@ components:
             type: string
           example: [Jane Doe, John Smith]
         workstream:
-          type: string
-          description: Workstream that manages the schema.
-          example: Clinical/Phenotypic Data Capture
-        maturity_level:
-          type: string
-          enum: [draft, trial_use, normative, deprecated]
-          description: > 
-            The maturity level of the schema, as defined by the
-            [GA4GH GKS Maturity Model specification]
-            (https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).
-          example: normative
+          $ref: '#/components/schemas/Workstream'
       required: [name, namespace, latest_version]
     SchemaVersions:
       type: object
@@ -199,10 +209,16 @@ components:
             Immutable identifier for this schema version.
             Follows the [GA4GH GKS Maturity Model specification](https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).
           example: 2.0.0
+        url:
+          type: string
+          description: URL where the schema is sourced from.
+          example: https://raw.githubusercontent.com/ga4gh/vrs/refs/heads/1.2/schema/vrs.json
         status:
           type: string
           enum: [current, deprecated, latest]
           example: latest
+        maturity_level:
+          $ref: '#/components/schemas/MaturityLevel'
         release_date:
           type: string
           format: date
@@ -214,7 +230,7 @@ components:
           example: [Jane Doe, John Smith]
         release_notes:
           type: string
-          example: Major revision of the Phenopacket schema.
+          example: Major revision of the Phenopackets schema.
         tags:
           type: object
           additionalProperties:
@@ -293,14 +309,12 @@ components:
               namespace: GA4GH
               latest_version: 2.0.0
               maintainers: [Jane Doe, John Smith]
-              workstream: Clinical/Phenotypic Data Capture
-              maturity_level: normative
+              workstream: clinical and phenotypic data capture
             - name: vrs
               namespace: GA4GH
               latest_version: 1.2.0
               maintainers: [Jane Doe]
-              workstream: Genomic Knowledge Standards
-              maturity_level: normative
+              workstream: genomic knowledge standards
     SchemaVersionsResponse:
       description: List all versions of the specified schema.
       content:
@@ -312,12 +326,14 @@ components:
             - name: phenopackets
               version: 2.0.0
               status: latest
+              maturity_level: normative
               release_date: '2021-06-01'
               contributors: [Jane Doe, John Smith]
               release_notes: Major revision of the Phenopacket schema.
             - name: phenopackets
               version: 1.0.0
               status: deprecated
+              maturity_level: deprecated
               release_date: '2019-10-01'
               contributors: [Jane Doe]
               release_notes: Initial release of the Phenopacket schema.

@@ -32,22 +32,30 @@ SCHEMAS = [
         namespace="GA4GH",
         latest_version="2.0.0",
         maintainers=["Jane Doe", "John Smith"],
-        workstream="Clinical/Phenotypic Data Capture",
-        maturity_level=MaturityLevel.normative,
+        workstream="clinical and phenotypic data capture",
     ),
     SchemaRecord(
         name="vrs",
         namespace="GA4GH",
         latest_version="1.2.0",
-        workstream="Genomic Knowledge Standards",
+        workstream="genomic knowledge standards",
     ),
 ]
 VERSIONS = {
     ("GA4GH", "phenopackets"): [
-        SchemaVersions(name="phenopackets", version="2.0.0", status="latest"),
+        SchemaVersions(
+            name="phenopackets",
+            version="2.0.0",
+            status="latest",
+            maturity_level=MaturityLevel.normative,
+        ),
     ],
     ("GA4GH", "vrs"): [
-        SchemaVersions(name="vrs", version="1.2.0", status="latest"),
+        SchemaVersions(
+            name="vrs", 
+            version="1.2.0", 
+            url="https://raw.githubusercontent.com/ga4gh/vrs/refs/heads/1.2/schema/vrs.json", 
+            status="latest"),
     ],
 }
 DOCUMENTS = {

@@ -8,6 +8,24 @@ from typing import Annotated
 from pydantic import AnyUrl, BaseModel, ConfigDict, Field
 
 
+class Workstream(StrEnum):
+    artificial_intelligence = 'artificial intelligence'
+    clinical_and_phenotypic_data_capture = 'clinical and phenotypic data capture'
+    data_security = 'data security'
+    data_use_and_researcher_identity = 'data use and researcher identity'
+    discovery = 'discovery'
+    federated_analysis = 'federated analysis'
+    genomic_knowledge_standards = 'genomic knowledge standards'
+    regulatory_and_ethics = 'regulatory and ethics'
+
+
+class MaturityLevel(StrEnum):
+    draft = 'draft'
+    trial_use = 'trial_use'
+    normative = 'normative'
+    deprecated = 'deprecated'
+
+
 class Namespace(BaseModel):
     model_config = ConfigDict(
         populate_by_name=True,
@@ -29,13 +47,6 @@ class Namespace(BaseModel):
             examples=['https://www.ga4gh.org/'],
         ),
     ] = None
-
-
-class MaturityLevel(StrEnum):
-    draft = 'draft'
-    trial_use = 'trial_use'
-    normative = 'normative'
-    deprecated = 'deprecated'
 
 
 class SchemaRecord(BaseModel):
@@ -66,20 +77,7 @@ class SchemaRecord(BaseModel):
             examples=[['Jane Doe', 'John Smith']],
         ),
     ] = None
-    workstream: Annotated[
-        str | None,
-        Field(
-            description='Workstream that manages the schema.',
-            examples=['Clinical/Phenotypic Data Capture'],
-        ),
-    ] = None
-    maturity_level: Annotated[
-        MaturityLevel | None,
-        Field(
-            description='The maturity level of the schema, as defined by the [GA4GH GKS Maturity Model specification] (https://vrs.ga4gh.org/en/2.0.0-ballot.2024-11/appendices/maturity_model.html).\n',
-            examples=['normative'],
-        ),
-    ] = None
+    workstream: Workstream | None = None
 
 
 class Status(StrEnum):
@@ -103,13 +101,23 @@ class SchemaVersions(BaseModel):
             pattern='^(\\d+\\.\\d+\\.\\d+|latest)$',
         ),
     ]
+    url: Annotated[
+        str | None,
+        Field(
+            description='URL where the schema is sourced from.',
+            examples=[
+                'https://raw.githubusercontent.com/ga4gh/vrs/refs/heads/1.2/schema/vrs.json'
+            ],
+        ),
+    ] = None
     status: Annotated[Status | None, Field(examples=['latest'])] = None
+    maturity_level: MaturityLevel | None = None
     release_date: Annotated[date | None, Field(examples=['2021-06-01'])] = None
     contributors: Annotated[
         list[str] | None, Field(examples=[['Jane Doe', 'John Smith']])
     ] = None
     release_notes: Annotated[
-        str | None, Field(examples=['Major revision of the Phenopacket schema.'])
+        str | None, Field(examples=['Major revision of the Phenopackets schema.'])
     ] = None
     tags: Annotated[
         dict[str, str] | None,

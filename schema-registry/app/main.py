@@ -12,6 +12,7 @@ from app.models import (
     SchemaRecord,
     SchemaVersionList,
     SchemaVersions,
+    Workstream,
 )
 
 app = FastAPI(
@@ -35,7 +36,7 @@ VERSION_PATTERN = SchemaVersions.model_fields["version"].metadata[0].pattern
 
 def _filter(
     schemas: list[SchemaRecord],
-    workstream: str | None,
+    workstream: Workstream | None,
     maintainers: str | None,
     maturity_level: MaturityLevel | None,
 ) -> list[SchemaRecord]:
@@ -44,8 +45,14 @@ def _filter(
         for s in schemas
         if (workstream is None or s.workstream == workstream)
         and (maintainers is None or maintainers in (s.maintainers or []))
-        and (maturity_level is None or s.maturity_level == maturity_level)
+        and (maturity_level is None or _has_maturity_level(s, maturity_level))
     ]
+
+
+def _has_maturity_level(schema: SchemaRecord, maturity_level: MaturityLevel) -> bool:
+    """True if any version of the schema has the given maturity level."""
+    versions = VERSIONS.get((schema.namespace, schema.name), [])
+    return any(v.maturity_level == maturity_level for v in versions)
 
 
 def _require_namespace(namespace: str) -> None:
@@ -60,7 +67,7 @@ def _require_namespace(namespace: str) -> None:
     response_model=SchemaList,
 )
 def list_schemas(
-    workstream: str | None = None,
+    workstream: Workstream | None = None,
     maintainers: str | None = None,
     maturity_level: MaturityLevel | None = None,
 ):
@@ -88,7 +95,7 @@ def list_namespaces():
 )
 def list_namespace_schemas(
     namespace: str,
-    workstream: str | None = None,
+    workstream: Workstream | None = None,
     maintainers: str | None = None,
     maturity_level: MaturityLevel | None = None,
 ):
