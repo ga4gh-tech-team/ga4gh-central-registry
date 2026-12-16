@@ -1,0 +1,32 @@
+name: Check Pydantic models match OpenAPI YAML spec
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'schema-registry/openapi.yaml'
+      - 'schema-registry/app/models.py'
+      - 'schema-registry/pyproject.toml'
+      - 'schema-registry/uv.lock'
+      - '.github/workflows/validate-models.yml'
+  pull_request:
+    paths:
+      - 'schema-registry/openapi.yaml'
+      - 'schema-registry/app/models.py'
+      - 'schema-registry/pyproject.toml'
+      - 'schema-registry/uv.lock'
+      - '.github/workflows/validate-models.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: schema-registry
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          working-directory: schema-registry
+      - name: Check models match openapi.yaml
+        run: uv run --locked datamodel-codegen --check
